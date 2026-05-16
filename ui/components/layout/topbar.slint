@@ -1,0 +1,76 @@
+import { CursedTheme } from "../../globals.slint";
+export component TopBar inherits Rectangle {
+    height: 48px;
+    background: CursedTheme.bg-abyss;
+    // Bottom border
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        width: parent.width;
+        background: CursedTheme.border-vein;
+    }
+    callback minimize();
+    callback maximize();
+    callback close-window();
+    // App title
+    Text {
+        x: 16px;
+        text: "KURUMI";
+        color: CursedTheme.red-glow;
+        font-family: "Cinzel Decorative";
+        font-size: 16px;
+        vertical-alignment: center;
+    }
+    // Window controls (right side)
+    HorizontalLayout {
+        x: parent.width - 120px;
+        width: 120px;
+        height: parent.height;
+        spacing: 0px;
+        // Minimize
+        Rectangle {
+            width: 40px; height: 40px;
+            background: transparent;
+            TouchArea {
+                clicked => { root.minimize(); }
+                Rectangle {
+                    width: 12px; height: 2px;
+                    background: CursedTheme.text-secondary;
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                }
+            }
+        }
+        // Maximize
+        Rectangle {
+            width: 40px; height: 40px;
+            background: transparent;
+            TouchArea {
+                clicked => { root.maximize(); }
+                Rectangle {
+                    width: 12px; height: 12px;
+                    border-color: CursedTheme.text-secondary;
+                    border-width: 1.5px;
+                    background: transparent;
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                }
+            }
+        }
+        // Close
+        Rectangle {
+            width: 40px; height: 40px;
+            background: transparent;
+            TouchArea {
+                clicked => { root.close-window(); }
+                Text {
+                    text: "✕";
+                    color: CursedTheme.red-glow;
+                    font-size: 14px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}

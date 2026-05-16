@@ -1,0 +1,38 @@
+import { CursedTheme } from "../../globals.slint";
+import { GlassPanel } from "../ui/glass_panel.slint";
+export component Sidebar inherits GlassPanel {
+    width: 260px;
+    border-radius: 0px;
+    // Right border
+    Rectangle {
+        x: parent.width - 1px;
+        width: 1px;
+        height: parent.height;
+        background: CursedTheme.border-vein;
+    }
+    // New Chat button placeholder
+    Rectangle {
+        y: 16px; x: 16px;
+        width: parent.width - 32px;
+        height: 40px;
+        background: CursedTheme.red-core;
+        border-radius: CursedTheme.radius-md;
+        Text {
+            text: "+ New Chat";
+            color: CursedTheme.text-primary;
+            font-family: "Cinzel";
+            font-size: 13px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+    // Sidebar label
+    Text {
+        y: 72px; x: 16px;
+        text: "CONVERSATIONS";
+        color: CursedTheme.text-dim;
+        font-family: "Cinzel";
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}

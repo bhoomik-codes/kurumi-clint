@@ -1,0 +1,21 @@
+import { CursedTheme } from "../../globals.slint";
+export component StatusBar inherits Rectangle {
+    height: 28px;
+    background: CursedTheme.bg-void;
+    // Top border
+    Rectangle {
+        y: 0px;
+        height: 1px;
+        width: parent.width;
+        background: CursedTheme.border-vein;
+    }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 16px;
+        alignment: center;
+        Text { text: "● Ollama: Checking..."; color: CursedTheme.text-dim; font-size: 11px; }
+        Text { text: "RAM: --"; color: CursedTheme.text-dim; font-size: 11px; }
+        Text { text: "GPU: --"; color: CursedTheme.text-dim; font-size: 11px; }
+    }
+}

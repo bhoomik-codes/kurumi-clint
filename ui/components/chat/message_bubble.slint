@@ -1,0 +1,27 @@
+import { CursedTheme } from "../../globals.slint";
+
+export component MessageBubble inherits Rectangle {
+    in property <string> role;
+    in property <string> content;
+    
+    HorizontalLayout {
+        alignment: root.role == "user" ? LayoutAlignment.end : LayoutAlignment.start;
+        
+        Rectangle {
+            background: root.role == "user" ? CursedTheme.bg-glass : CursedTheme.purple-mid.transparentize(80%);
+            border-color: root.role == "user" ? CursedTheme.red-core : CursedTheme.purple-mid;
+            border-width: 1px;
+            border-radius: CursedTheme.radius-md;
+            
+            HorizontalLayout {
+                padding: CursedTheme.radius-lg;
+                Text {
+                    text: root.content;
+                    color: CursedTheme.text-primary;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

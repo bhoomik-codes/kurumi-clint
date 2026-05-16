@@ -1,0 +1,37 @@
+export component ParticleBackground inherits Rectangle {
+    background: transparent;
+    in-out property <bool> t1: false;
+    in-out property <bool> t2: false;
+    in-out property <bool> t3: false;
+
+    Timer { interval: 6000ms; running: true; triggered => { root.t1 = !root.t1; } }
+    Timer { interval: 8000ms; running: true; triggered => { root.t2 = !root.t2; } }
+    Timer { interval: 10000ms; running: true; triggered => { root.t3 = !root.t3; } }
+
+    Rectangle { x: root.t1 ? parent.width * 0.05 : parent.width * 0.15; y: parent.height * 0.10; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate x { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.20; y: root.t2 ? parent.height * 0.15 : parent.height * 0.25; width: 14px; height: 14px; border-radius: 7px; background: rgba(139, 0, 0, 0.4); animate y { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t3 ? parent.width * 0.35 : parent.width * 0.25; y: parent.height * 0.30; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate x { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.40; y: root.t1 ? parent.height * 0.40 : parent.height * 0.50; width: 16px; height: 16px; border-radius: 8px; background: rgba(139, 0, 0, 0.4); animate y { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t2 ? parent.width * 0.55 : parent.width * 0.65; y: parent.height * 0.15; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate x { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.60; y: root.t3 ? parent.height * 0.20 : parent.height * 0.30; width: 8px; height: 8px; border-radius: 4px; background: rgba(139, 0, 0, 0.4); animate y { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t1 ? parent.width * 0.75 : parent.width * 0.85; y: parent.height * 0.40; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate x { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.80; y: root.t2 ? parent.height * 0.55 : parent.height * 0.65; width: 14px; height: 14px; border-radius: 7px; background: rgba(139, 0, 0, 0.4); animate y { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t3 ? parent.width * 0.95 : parent.width * 0.85; y: parent.height * 0.70; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate x { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.90; y: root.t1 ? parent.height * 0.80 : parent.height * 0.90; width: 16px; height: 16px; border-radius: 8px; background: rgba(139, 0, 0, 0.4); animate y { duration: 6000ms; easing: ease-in-out; } }
+
+    Rectangle { x: root.t2 ? parent.width * 0.10 : parent.width * 0.20; y: parent.height * 0.85; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate x { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.30; y: root.t3 ? parent.height * 0.75 : parent.height * 0.85; width: 14px; height: 14px; border-radius: 7px; background: rgba(139, 0, 0, 0.4); animate y { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t1 ? parent.width * 0.45 : parent.width * 0.35; y: parent.height * 0.60; width: 8px; height: 8px; border-radius: 4px; background: rgba(139, 0, 0, 0.4); animate x { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.50; y: root.t2 ? parent.height * 0.65 : parent.height * 0.55; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate y { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t3 ? parent.width * 0.65 : parent.width * 0.75; y: parent.height * 0.80; width: 16px; height: 16px; border-radius: 8px; background: rgba(139, 0, 0, 0.4); animate x { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.70; y: root.t1 ? parent.height * 0.90 : parent.height * 0.80; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate y { duration: 6000ms; easing: ease-in-out; } }
+    
+    Rectangle { x: root.t2 ? parent.width * 0.80 : parent.width * 0.70; y: parent.height * 0.10; width: 14px; height: 14px; border-radius: 7px; background: rgba(139, 0, 0, 0.4); animate x { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.15; y: root.t3 ? parent.height * 0.40 : parent.height * 0.50; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate y { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t1 ? parent.width * 0.25 : parent.width * 0.35; y: parent.height * 0.05; width: 8px; height: 8px; border-radius: 4px; background: rgba(139, 0, 0, 0.4); animate x { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.55; y: root.t2 ? parent.height * 0.05 : parent.height * 0.15; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate y { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t3 ? parent.width * 0.45 : parent.width * 0.55; y: parent.height * 0.95; width: 16px; height: 16px; border-radius: 8px; background: rgba(139, 0, 0, 0.4); animate x { duration: 10000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.85; y: root.t1 ? parent.height * 0.25 : parent.height * 0.35; width: 12px; height: 12px; border-radius: 6px; background: rgba(139, 0, 0, 0.4); animate y { duration: 6000ms; easing: ease-in-out; } }
+    Rectangle { x: root.t2 ? parent.width * 0.05 : parent.width * 0.15; y: parent.height * 0.65; width: 14px; height: 14px; border-radius: 7px; background: rgba(139, 0, 0, 0.4); animate x { duration: 8000ms; easing: ease-in-out; } }
+    Rectangle { x: parent.width * 0.95; y: root.t3 ? parent.height * 0.50 : parent.height * 0.40; width: 10px; height: 10px; border-radius: 5px; background: rgba(139, 0, 0, 0.4); animate y { duration: 10000ms; easing: ease-in-out; } }
+}

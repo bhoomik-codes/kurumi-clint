@@ -1,0 +1,47 @@
+import { CursedTheme } from "globals.slint";
+import { Sidebar } from "components/layout/sidebar.slint";
+import { TopBar } from "components/layout/topbar.slint";
+import { StatusBar } from "components/layout/statusbar.slint";
+import { ParticleBackground } from "components/layout/particle_background.slint";
+import { ChatPage, ChatMessage } from "pages/chat_page.slint";
+
+export component AppWindow inherits Window {
+    title: "KURUMI";
+    width: 1280px;
+    height: 800px;
+    no-frame: true;
+    background: CursedTheme.bg-void;
+    callback minimize();
+    callback maximize();
+    callback close-window();
+
+    callback send_message(string, string);
+    in property <[ChatMessage]> chat_messages;
+
+    VerticalLayout {
+        spacing: 0px;
+        TopBar {
+            minimize => { root.minimize(); }
+            maximize => { root.maximize(); }
+            close-window => { root.close-window(); }
+        }
+        HorizontalLayout {
+            spacing: 0px;
+            vertical-stretch: 1;
+            Sidebar {}
+            // Main content area with particle background
+            Rectangle {
+                horizontal-stretch: 1;
+                ParticleBackground {}
+                
+                ChatPage {
+                    messages: root.chat_messages;
+                    send_message(text, model) => {
+                        root.send_message(text, model);
+                    }
+                }
+            }
+        }
+        StatusBar {}
+    }
+}

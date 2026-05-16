@@ -1,0 +1,34 @@
+import { CursedTheme } from "../globals.slint";
+import { MessageBubble } from "../components/chat/message_bubble.slint";
+import { InputArea } from "../components/chat/input_area.slint";
+import { ListView } from "std-widgets.slint";
+
+export struct ChatMessage {
+    role: string,
+    content: string,
+}
+
+export component ChatPage inherits Rectangle {
+    in property <[ChatMessage]> messages;
+    callback send_message(string, string);
+    
+    in property <string> current-model: "llama3";
+    
+    VerticalLayout {
+        spacing: 16px;
+        padding: 16px;
+        
+        ListView {
+            for msg in messages: MessageBubble {
+                role: msg.role;
+                content: msg.content;
+            }
+        }
+        
+        InputArea {
+            send_message(text) => {
+                root.send_message(text, root.current-model);
+            }
+        }
+    }
+}

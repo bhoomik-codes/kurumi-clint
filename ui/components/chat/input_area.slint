@@ -1,0 +1,32 @@
+import { CursedTheme } from "../../globals.slint";
+import { Button, LineEdit } from "std-widgets.slint";
+
+export component InputArea inherits Rectangle {
+    callback send_message(string);
+    height: 60px;
+    background: CursedTheme.bg-glass;
+    border-color: CursedTheme.border-glass;
+    border-width: 1px;
+    border-radius: CursedTheme.radius-md;
+    
+    HorizontalLayout {
+        padding: 8px;
+        spacing: 8px;
+        
+        input := LineEdit {
+            placeholder-text: "Type a message...";
+            accepted => {
+                root.send_message(self.text);
+                self.text = "";
+            }
+        }
+        
+        Button {
+            text: "Send";
+            clicked => {
+                root.send_message(input.text);
+                input.text = "";
+            }
+        }
+    }
+}

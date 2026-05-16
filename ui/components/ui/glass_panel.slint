@@ -1,0 +1,18 @@
+import { CursedTheme } from "../../globals.slint";
+export component GlassPanel inherits Rectangle {
+    in property <bool> hovered: false;
+    background: hovered ? CursedTheme.bg-glass-hover : CursedTheme.bg-glass;
+    border-color: CursedTheme.border-glass;
+    border-width: 1px;
+    border-radius: CursedTheme.radius-lg;
+    drop-shadow-color: rgba(255, 34, 68, 0.12);
+    drop-shadow-blur: 20px;
+    drop-shadow-offset-y: 4px;
+    // Top edge shimmer
+    Rectangle {
+        height: 1px;
+        width: parent.width;
+        background: rgba(255, 255, 255, 0.06);
+        y: 0px;
+    }
+}
